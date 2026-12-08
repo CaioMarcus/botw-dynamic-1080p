@@ -1,5 +1,7 @@
 # BotW 1.9.0 — resolução dinâmica até 1080p
 
+Experimental dynamic 1080p resolution cheat for The Legend of Zelda: Breath of the Wild 1.9.0 on Nintendo Switch.
+
 Cheat experimental para The Legend of Zelda: Breath of the Wild no Nintendo Switch, versão **1.9.0**, modo docked. O objetivo é elevar a resolução-base da cena de 1600 × 900 para 1920 × 1080, preservando a lógica de resolução dinâmica do jogo.
 
 O autor do teste observou redução para aproximadamente 1020p em cenas pesadas usando Game Resolutions. Esta é uma observação inicial em um console, não uma validação completa de resolução, estabilidade ou compatibilidade em todos os cenários. A ferramenta mostra diferentes alvos de renderização, que precisam ser interpretados.
