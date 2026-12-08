@@ -13,9 +13,14 @@ O autor do teste observou redução para aproximadamente 1020p em cenas pesadas 
 
 ## Instalação e uso
 
-Copie `atmosphere/` para a raiz do cartão SD. No gerenciador de cheats, habilite apenas uma opção por vez. Reinicie o jogo após alterar a opção: a mudança modifica uma instrução usada na configuração de vídeo, portanto a troca durante a partida não garante atualização imediata. A opção 900p restaura a instrução original; também é possível remover o cheat e reiniciar.
+1. Copie a pasta `atmosphere/` deste repositório para a raiz do cartão SD, juntando-a à pasta existente. O arquivo deve ficar em `atmosphere/contents/01007EF00011E000/cheats/CD57B23FA4BBAD65.txt`.
+2. Abra o jogo em modo docked e, no EdiZon ou outro gerenciador de cheats, habilite **EXPERIMENTAL Docked 1080p dynamic**. Deixe a opção de 900p desligada.
+3. Feche o jogo pelo menu HOME e abra-o novamente. O gerenciador deve salvar o estado do cheat entre reinícios para que ele possa ser aplicado na inicialização.
+4. Para comparar com o original, desligue o cheat de 1080p, habilite **Docked 900p dynamic - original code** e reinicie o jogo. Nunca habilite os dois simultaneamente: eles escrevem no mesmo endereço.
 
-Confira se seu gerenciador salva os estados dos cheats entre reinícios. Confirme a resolução com um medidor de resolução interna e compare a mesma cena com as mesmas configurações. O valor de saída para a TV não comprova a resolução interna. Se encontrar falhas visuais, instabilidade ou tela preta, desative o cheat experimental, retorne à configuração original e reinicie.
+A mudança modifica uma instrução usada na configuração de vídeo, portanto a troca durante a partida não garante atualização imediata. A opção 900p restaura a instrução original; também é possível desativar ou remover os cheats e reiniciar.
+
+Confira se seu gerenciador salva os estados dos cheats entre reinícios. Para avaliar o resultado, abra **Status Monitor → Other → Game Resolutions** com o SaltyNX funcionando e compare os valores de Depth e Viewport na mesma cena com as mesmas configurações. O menu apresenta candidatos, incluindo buffers de outras etapas gráficas; um valor isolado de 1920 × 1080 não comprova a resolução interna. Observe também se os candidatos mudam em cenas pesadas. Se encontrar falhas visuais, instabilidade ou tela preta, desative o cheat experimental, retorne à configuração original e reinicie.
 
 ## Como funciona
 
