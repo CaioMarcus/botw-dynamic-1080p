@@ -1,0 +1,5 @@
+[EXPERIMENTAL Docked 1080p dynamic - BotW 1.9.0]
+04000000 012660C8 F2E89E08
+
+[Docked 900p dynamic - original code]
+04000000 012660C8 F2E89908
