@@ -1,38 +1,40 @@
-# BotW 1.9.0 — resolução dinâmica até 1080p
+# BotW 1.9.0 — Dynamic Resolution up to 1080p
 
-Experimental dynamic 1080p resolution cheat for The Legend of Zelda: Breath of the Wild 1.9.0 on Nintendo Switch.
+An experimental dynamic 1080p resolution cheat for The Legend of Zelda: Breath of the Wild 1.9.0 on Nintendo Switch. It aims to raise the docked base rendering resolution from 1600 × 900 to 1920 × 1080 while preserving the game's dynamic resolution system.
 
-Cheat experimental para The Legend of Zelda: Breath of the Wild no Nintendo Switch, versão **1.9.0**, modo docked. O objetivo é elevar a resolução-base da cena de 1600 × 900 para 1920 × 1080, preservando a lógica de resolução dinâmica do jogo.
+**Observed:** Game Resolutions showed the resolution dropping to approximately 1020p in demanding scenes. This is an initial observation on one console, not a complete validation of resolution, stability, or compatibility in every scenario. The tool shows different render targets that need to be interpreted.
 
-O autor do teste observou redução para aproximadamente 1020p em cenas pesadas usando Game Resolutions. Esta é uma observação inicial em um console, não uma validação completa de resolução, estabilidade ou compatibilidade em todos os cenários. A ferramenta mostra diferentes alvos de renderização, que precisam ser interpretados.
-
-## Compatibilidade
+## Compatibility
 
 - Title ID: `01007EF00011E000`
-- Versão: `1.9.0` (v1114112)
+- Version: `1.9.0` (v1114112)
 - Build ID: `CD57B23FA4BBAD65803D9788C01821EE`
-- Teste relatado: Switch, modo docked. Outras versões e o modo portátil não foram validados.
+- Reported test: Nintendo Switch in docked mode. Other versions and handheld mode have not been validated.
 
-## Instalação e uso
+## Installation and use
 
-1. Copie a pasta `atmosphere/` deste repositório para a raiz do cartão SD, juntando-a à pasta existente. O arquivo deve ficar em `atmosphere/contents/01007EF00011E000/cheats/CD57B23FA4BBAD65.txt`.
-2. Abra o jogo em modo docked e, no EdiZon ou outro gerenciador de cheats, habilite **EXPERIMENTAL Docked 1080p dynamic**. Deixe a opção de 900p desligada.
-3. Feche o jogo pelo menu HOME e abra-o novamente. O gerenciador deve salvar o estado do cheat entre reinícios para que ele possa ser aplicado na inicialização.
-4. Para comparar com o original, desligue o cheat de 1080p, habilite **Docked 900p dynamic - original code** e reinicie o jogo. Nunca habilite os dois simultaneamente: eles escrevem no mesmo endereço.
+1. Copy the `atmosphere/` folder from this repository to the root of your SD card and merge it with the existing folder. The file should be at `atmosphere/contents/01007EF00011E000/cheats/CD57B23FA4BBAD65.txt`.
+2. Open the game in docked mode and use EdiZon or another cheat manager to enable **EXPERIMENTAL Docked 1080p dynamic**. Leave the 900p option disabled.
+3. Close the game from the HOME menu and reopen it. Your cheat manager must save cheat states between launches so that the option can be applied during initialization.
+4. To compare with the original, disable the 1080p cheat, enable **Docked 900p dynamic - original code**, and restart the game. Never enable both options at the same time: they write to the same address.
 
-A mudança modifica uma instrução usada na configuração de vídeo, portanto a troca durante a partida não garante atualização imediata. A opção 900p restaura a instrução original; também é possível desativar ou remover os cheats e reiniciar.
+The patch changes an instruction used during video configuration, so switching options while the game is running may not update the resolution immediately. The 900p option restores the original instruction; you can also disable or remove the cheats and restart.
 
-Confira se seu gerenciador salva os estados dos cheats entre reinícios. Para avaliar o resultado, abra **Status Monitor → Other → Game Resolutions** com o SaltyNX funcionando e compare os valores de Depth e Viewport na mesma cena com as mesmas configurações. O menu apresenta candidatos, incluindo buffers de outras etapas gráficas; um valor isolado de 1920 × 1080 não comprova a resolução interna. Observe também se os candidatos mudam em cenas pesadas. Se encontrar falhas visuais, instabilidade ou tela preta, desative o cheat experimental, retorne à configuração original e reinicie.
+## Checking the result
 
-## Como funciona
+With SaltyNX running, open **Status Monitor → Other → Game Resolutions** and compare the Depth and Viewport values in the same scene with the same settings. The menu displays candidates, including buffers used by other rendering stages; a single 1920 × 1080 value does not prove the internal rendering resolution. Also watch for changes in demanding scenes.
 
-No executável `main` da build indicada, em `main + 0x12660C8`, a instrução ARM64 `F2E89908` carrega a metade superior do valor de ponto flutuante 1600.0; o cheat a substitui por `F2E89E08`, correspondente a 1920.0. O valor é usado na configuração da largura-base docked. A rotina de escala dinâmica permanece sem alteração direta. A instrução original foi conferida no executável da versão identificada; o comportamento completo e o uso de buffers ainda não foram exaustivamente validados.
+If you encounter visual artifacts, instability, or a black screen, disable the experimental cheat, return to the original configuration, and restart the game.
 
-Esses são códigos de patch de memória, não o código-fonte do jogo. Este repositório não inclui o executável, arquivos do jogo, chaves ou saves.
+## How it works
 
-## Referências
+In the indicated build's `main` executable, at `main + 0x12660C8`, the ARM64 instruction `F2E89908` loads the upper half of the floating-point value 1600.0; the cheat replaces it with `F2E89E08`, corresponding to 1920.0. The value is used when setting the docked base width. The dynamic resolution routine is not directly modified. The original instruction was checked against the identified executable, but the full behavior and buffer usage have not been exhaustively validated.
 
-- [Análise independente da rotina de resolução dinâmica da versão 1.9.0](https://git.dukantic.fr/dukantic/nxnative_patch/src/commit/6b0cffbb5e5c5f1b9e78937b2287f3a2273e1aae/dm/games/01007EF00011E000/README.md)
-- [Status Monitor: documentação do Game Resolutions](https://github.com/masagrator/Status-Monitor-Overlay/blob/master/docs/modes.md)
+These are memory patch codes, not the game's source code. This repository does not include the executable, game files, keys, or saves.
 
-Projeto não oficial, sem associação com a Nintendo.
+## References
+
+- [Independent analysis of the version 1.9.0 dynamic resolution routine](https://git.dukantic.fr/dukantic/nxnative_patch/src/commit/6b0cffbb5e5c5f1b9e78937b2287f3a2273e1aae/dm/games/01007EF00011E000/README.md)
+- [Status Monitor: Game Resolutions documentation](https://github.com/masagrator/Status-Monitor-Overlay/blob/master/docs/modes.md)
+
+An unofficial project, not affiliated with Nintendo.
